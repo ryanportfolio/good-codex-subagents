@@ -1,0 +1,4 @@
+interface:
+  display_name: "Good Codex Subagents"
+  short_description: "Evidence-first Codex agent coordination"
+  default_prompt: "Use $orchestrating-subagents to design and run an evidence-first multi-agent workflow."
