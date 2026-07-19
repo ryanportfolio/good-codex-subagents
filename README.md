@@ -14,7 +14,7 @@ Subagents are easy to spawn. They are harder to coordinate, verify, and trust.
 
 **Good Codex Subagents** gives Codex a compact operating discipline for multi-agent workflows: explicit permission, bounded scopes, deliberate topology, evidence-bearing returns, fresh verification, and honest synthesis.
 
-It is one instruction-only skill, with no runtime or hidden automation.
+It ships one instruction-only orchestration skill plus two optional, read-only custom-agent definitions: `explorer` and `reviewer`. There is no runtime or hidden automation.
 
 ## The idea
 
@@ -53,6 +53,18 @@ Or clone the repository and copy `orchestrating-subagents/` into your user skill
 ```
 
 Codex detects skill changes automatically. Restart Codex if it does not appear.
+
+### Optional custom agents
+
+The skill works without custom agents. To install the included roles, copy
+`.codex/agents/explorer.toml` and `.codex/agents/reviewer.toml` into either:
+
+- `<project>/.codex/agents/` for one repository; or
+- `~/.codex/agents/` for every local Codex project.
+
+`explorer` gathers read-only evidence. `reviewer` performs fresh, adversarial
+review. Both declare `sandbox_mode = "read-only"`; the coordinator still owns
+all edits, Git operations, and final verification.
 
 ## Use
 
@@ -109,6 +121,10 @@ Pipeline is the default. A list of phase names is not a reason to make every age
 
 ```text
 good-codex-subagents/
+├── .codex/
+│   └── agents/
+│       ├── explorer.toml
+│       └── reviewer.toml
 ├── README.md
 ├── LICENSE
 └── orchestrating-subagents/
